@@ -22,3 +22,28 @@ function saveStateToLocalStorage() {
 }
 
 function loadStateFromLocalStorage() {
+  const stored = localStorage.getItem('equisplit_user_state');
+  if (stored) {
+    try {
+      state = JSON.parse(stored);
+      if (!state.members) state.members = [];
+      if (!state.expenses) state.expenses = [];
+      if (!state.settings) state.settings = {};
+      if (!state.settings.currency) state.settings.currency = '₹';
+      if (!state.settings.theme) state.settings.theme = 'dark';
+      if (!state.settings.activeTab) state.settings.activeTab = 'dashboard';
+    } catch (e) {
+      console.error("Error reading storage state", e);
+      initializeEmptyState();
+    }
+  } else {
+    initializeEmptyState();
+  }
+}
+
+function initializeEmptyState() {
+  state = {
+    members: [],
+    expenses: [],
+    settings: {
+      currency: '₹',

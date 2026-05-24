@@ -31,3 +31,37 @@
   /* Radii */
   --radius-sm: 8px;
   --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 20px -4px rgba(0, 0, 0, 0.1), 0 6px 12px -6px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 16px 36px -8px rgba(0, 0, 0, 0.15), 0 10px 20px -8px rgba(0, 0, 0, 0.08);
+}
+
+/* Theme variables */
+[data-theme="dark"] {
+  --bg-app: radial-gradient(circle at top right, #11131e 0%, #07080c 100%);
+  --bg-card: rgba(20, 24, 38, 0.55);
+  --bg-card-hover: rgba(26, 32, 50, 0.65);
+  --bg-input: rgba(10, 11, 18, 0.6);
+  --bg-modal: rgba(14, 16, 26, 0.96);
+  
+  --border-glass: rgba(255, 255, 255, 0.07);
+  --border-glass-light: rgba(255, 255, 255, 0.035);
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --text-muted: #475569;
+  
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --glass-blur: blur(18px);
+}
+
+[data-theme="light"] {
+  --bg-app: radial-gradient(circle at top right, #f4f6fc 0%, #e2e8f0 100%);
+  --bg-card: rgba(255, 255, 255, 0.65);
+  --bg-card-hover: rgba(255, 255, 255, 0.85);
+  --bg-input: rgba(255, 255, 255, 0.95);
