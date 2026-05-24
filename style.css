@@ -1,0 +1,33 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES (EQUI-SPLIT MOBILE-FIRST)
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --color-primary: #8b5cf6; /* Amethyst Violet */
+  --color-primary-glow: rgba(139, 92, 246, 0.45);
+  --color-secondary: #06b6d4; /* Teal / Cyan */
+  
+  --color-success: #10b981; /* Mint Green */
+  --color-danger: #ef4444; /* Crimson Red */
+  --color-warning: #f59e0b; /* Orange */
+  --color-info: #3b82f6; /* Blue */
+
+  /* Avatar Colors */
+  --color-purple: #a855f7;
+  --color-teal: #14b8a6;
+  --color-pink: #ec4899;
+  --color-orange: #f97316;
+  --color-indigo: #6366f1;
+  --color-green: #22c55e;
+  --color-blue: #3b82f6;
+  --color-coral: #ff7a59;
+
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
