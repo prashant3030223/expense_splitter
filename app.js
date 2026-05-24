@@ -71,3 +71,28 @@ function showToast(message, type = 'info') {
   toast.innerHTML = `
     <i data-lucide="${iconName}" class="toast-icon"></i>
     <span>${message}</span>
+  `;
+
+  container.appendChild(toast);
+  lucide.createIcons();
+
+  setTimeout(() => toast.classList.add('active'), 10);
+  setTimeout(() => {
+    toast.classList.remove('active');
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}
+
+// ==========================================================================
+// INITIALIZATION TRIGGER
+// ==========================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadStateFromLocalStorage();
+  
+  // Theme init
+  document.documentElement.setAttribute('data-theme', state.settings.theme || 'dark');
+  
+  lucide.createIcons();
+  
+  // Setup Event Listeners
