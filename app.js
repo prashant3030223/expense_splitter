@@ -96,3 +96,27 @@ document.addEventListener('DOMContentLoaded', () => {
   lucide.createIcons();
   
   // Setup Event Listeners
+  setupThemeToggle();
+  setupTabNavigation();
+  setupMemberModal();
+  setupExpenseModal();
+  setupSettleModal();
+  setupFilters();
+  
+  // Initial render
+  renderApp();
+  
+  // Activate initial tab visual
+  switchTab(state.settings.activeTab || 'dashboard');
+});
+
+// ==========================================================================
+// NAVIGATION TAB CONTROLS (Mobile layout)
+// ==========================================================================
+
+function setupTabNavigation() {
+  const tabs = document.querySelectorAll('.nav-tab');
+  
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const tabName = tab.dataset.tab;
