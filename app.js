@@ -120,3 +120,28 @@ function setupTabNavigation() {
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const tabName = tab.dataset.tab;
+      switchTab(tabName);
+    });
+  });
+  
+  // FAB expense trigger
+  const fab = document.getElementById('btn-fab-add-expense');
+  fab.addEventListener('click', () => {
+    openExpenseModal();
+  });
+}
+
+function switchTab(tabName) {
+  state.settings.activeTab = tabName;
+  saveStateToLocalStorage();
+  
+  // Toggle bottom tab button styles
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    if (t.dataset.tab === tabName) {
+      t.classList.add('active');
+    } else {
+      t.classList.remove('active');
+    }
+  });
+  
+  // Toggle main panel sections visibility
