@@ -219,3 +219,27 @@ function calculateBalances() {
 // 1. MEMBERS LIST RENDERING
 // --------------------------------------------------------------------------
 function renderMembersList(balances) {
+  const list = document.getElementById('members-list');
+  const emptyState = document.getElementById('members-empty-state');
+  const currency = state.settings.currency || '₹';
+  
+  list.innerHTML = '';
+  
+  if (state.members.length === 0) {
+    emptyState.classList.remove('hidden');
+    return;
+  }
+  
+  emptyState.classList.add('hidden');
+  
+  state.members.forEach(m => {
+    const net = balances[m.id] || 0;
+    
+    let statusClass = 'neutral';
+    let statusText = 'Settled';
+    let sign = '';
+    
+    if (net > 0.01) {
+      statusClass = 'positive';
+      statusText = 'is owed';
+      sign = '+';

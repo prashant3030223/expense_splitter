@@ -8,3 +8,4 @@ EquiSplit is a modern, responsive, and gorgeous client-side web application desi
 
 - 📱 **Mobile-First UX**: A native-feeling interface optimized for phone dimensions with a sticky bottom navigation tab bar and corner Floating Action Button (FAB).
 - 🧬 **Smart Settlement Engine**: Utilizes a greedy balance resolution algorithm to calculate the minimum number of payments required to settle all group debts.
+- 💸 **Advanced Split Methods**: Supports three flexible splitting options with real-time numeric validation:
