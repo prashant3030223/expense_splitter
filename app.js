@@ -170,3 +170,27 @@ function switchTab(tabName) {
 function renderApp() {
   const currency = state.settings.currency || '₹';
   
+  // 1. Calculations
+  const balances = calculateBalances();
+  const settlements = calculateSettlements(balances);
+  
+  // 2. Overview Stats (Dashboard)
+  const totalExpense = state.expenses
+    .filter(e => !e.isSettlement)
+    .reduce((sum, e) => sum + e.amount, 0);
+  
+  document.getElementById('stat-total-expense').textContent = `${currency}${totalExpense.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  document.getElementById('stat-total-members').textContent = state.members.length;
+  
+  // 3. UI Lists & Feeds
+  renderMembersList(balances);
+  renderSettlements(settlements);
+  renderExpenseFeed();
+  
+  // 4. Dropdowns Update
+  populateMemberDropdowns();
+}
+
+function calculateBalances() {
+  const balances = {};
+  

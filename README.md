@@ -5,3 +5,5 @@ EquiSplit is a modern, responsive, and gorgeous client-side web application desi
 ---
 
 ## ✨ Features
+
+- 📱 **Mobile-First UX**: A native-feeling interface optimized for phone dimensions with a sticky bottom navigation tab bar and corner Floating Action Button (FAB).
