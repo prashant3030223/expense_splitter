@@ -243,3 +243,28 @@ function renderMembersList(balances) {
       statusClass = 'positive';
       statusText = 'is owed';
       sign = '+';
+    } else if (net < -0.01) {
+      statusClass = 'negative';
+      statusText = 'owes';
+    }
+    
+    const displayAmount = Math.abs(net).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    
+    const li = document.createElement('li');
+    li.className = 'member-item';
+    li.innerHTML = `
+      <div class="member-left">
+        <div class="member-avatar ${m.colorClass || 'accent-purple'}">
+          ${getInitials(m.name)}
+        </div>
+        <div class="member-details">
+          <span class="member-name">${escapeHTML(m.name)}</span>
+          <span class="member-balance-status">${statusText}</span>
+        </div>
+      </div>
+      
+      <div class="member-right" style="display: flex; align-items: center;">
+        <div class="member-balance-info">
+          <span class="member-balance-val ${statusClass}">${sign}${currency}${displayAmount}</span>
+        </div>
+        <div class="member-actions">

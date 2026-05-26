@@ -332,3 +332,38 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   height: 100%;
   background: var(--card-accent, var(--color-primary));
 }
+
+.stat-card.count-highlight::before {
+  background: linear-gradient(to bottom, var(--color-primary), var(--color-secondary));
+}
+
+.stat-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+}
+
+.stat-icon-wrapper.primary {
+  background: rgba(139, 92, 246, 0.12);
+  color: var(--color-primary);
+}
+
+.stat-icon-wrapper.success {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--color-success);
+  --card-accent: var(--color-success);
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  font-weight: 600;
