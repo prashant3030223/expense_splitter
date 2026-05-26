@@ -3,3 +3,5 @@
 EquiSplit is a modern, responsive, and gorgeous client-side web application designed to help groups split bills, track shared expenses, and calculate optimal settlements with zero friction. Built using modern **Vanilla HTML5, CSS3, and ES6 JavaScript**, it delivers instant load times and native app responsiveness on mobile screen resolutions.
 
 ---
+
+## ✨ Features

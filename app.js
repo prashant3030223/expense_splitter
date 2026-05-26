@@ -145,3 +145,28 @@ function switchTab(tabName) {
   });
   
   // Toggle main panel sections visibility
+  document.querySelectorAll('.tab-panel').forEach(panel => {
+    if (panel.id === `tab-${tabName}`) {
+      panel.classList.add('active');
+    } else {
+      panel.classList.remove('active');
+    }
+  });
+  
+  // Dynamically update view sizes/renders if switching tabs
+  if (tabName === 'expenses') {
+    renderExpenseFeed();
+  } else if (tabName === 'settlements') {
+    const balances = calculateBalances();
+    const settlements = calculateSettlements(balances);
+    renderSettlements(settlements);
+  }
+}
+
+// ==========================================================================
+// APPLICATION RENDERING ENGINE
+// ==========================================================================
+
+function renderApp() {
+  const currency = state.settings.currency || '₹';
+  
