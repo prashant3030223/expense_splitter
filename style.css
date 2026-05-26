@@ -266,3 +266,37 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 [data-theme="light"] .moon-icon {
   transform: translateY(-35px);
+  opacity: 0;
+}
+
+/* ==========================================================================
+   MOBILE VIEWPORT TAB CONTROLS
+   ========================================================================== */
+
+.app-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Tab Panel Switch Behavior (Mobile Default) */
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.tab-panel.active {
+  display: flex;
+  animation: slideUp var(--transition-slow);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;

@@ -194,3 +194,28 @@ function renderApp() {
 function calculateBalances() {
   const balances = {};
   
+  state.members.forEach(m => {
+    balances[m.id] = 0;
+  });
+  
+  state.expenses.forEach(exp => {
+    if (balances[exp.payerId] !== undefined) {
+      balances[exp.payerId] += exp.amount;
+    }
+    
+    if (exp.splitDetails) {
+      Object.keys(exp.splitDetails).forEach(memberId => {
+        if (balances[memberId] !== undefined) {
+          balances[memberId] -= exp.splitDetails[memberId];
+        }
+      });
+    }
+  });
+  
+  return balances;
+}
+
+// --------------------------------------------------------------------------
+// 1. MEMBERS LIST RENDERING
+// --------------------------------------------------------------------------
+function renderMembersList(balances) {
