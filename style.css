@@ -501,3 +501,37 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .member-name {
   font-weight: 600;
   font-size: 0.85rem;
+}
+
+/* Colors Classes */
+.accent-purple { --avatar-bg: var(--color-purple); }
+.accent-teal { --avatar-bg: var(--color-teal); }
+.accent-pink { --avatar-bg: var(--color-pink); }
+.accent-orange { --avatar-bg: var(--color-orange); }
+.accent-indigo { --avatar-bg: var(--color-indigo); }
+.accent-green { --avatar-bg: var(--color-green); }
+.accent-blue { --avatar-bg: var(--color-blue); }
+.accent-coral { --avatar-bg: var(--color-coral); }
+
+.member-balance-info {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.member-balance-status {
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+}
+
+.member-balance-val {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.member-balance-val.positive { color: var(--color-success); }
+.member-balance-val.negative { color: var(--color-danger); }
+.member-balance-val.neutral { color: var(--text-tertiary); }
+
+.member-actions {
+  display: flex;

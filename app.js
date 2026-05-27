@@ -366,3 +366,28 @@ function renderSettlements(settlements) {
     li.innerHTML = `
       <div class="settlement-flow">
         <div class="settlement-flow-actor">
+          <div class="member-avatar ${deal.fromColor}">
+            ${getInitials(deal.fromName)}
+          </div>
+          <span class="settlement-flow-name">${escapeHTML(deal.fromName)}</span>
+        </div>
+        
+        <div class="settlement-flow-arrow">
+          <div class="settlement-arrow-line"></div>
+          <span class="settlement-flow-amount">${currency}${amt}</span>
+        </div>
+        
+        <div class="settlement-flow-actor">
+          <div class="member-avatar ${deal.toColor}">
+            ${getInitials(deal.toName)}
+          </div>
+          <span class="settlement-flow-name">${escapeHTML(deal.toName)}</span>
+        </div>
+      </div>
+      
+      <button class="btn-settle-up-action" data-from="${deal.fromId}" data-to="${deal.toId}" data-amount="${deal.amount}">
+        <i data-lucide="check" style="width: 13px; height: 13px;"></i> Record Payment
+      </button>
+    `;
+    
+    li.querySelector('.btn-settle-up-action').addEventListener('click', () => {

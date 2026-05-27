@@ -14,3 +14,4 @@ EquiSplit is a modern, responsive, and gorgeous client-side web application desi
   - **Percentage**: Assign split percentages (sum must equal 100%).
 - 🌗 **Light & Dark Theme Toggle**: Features smooth transitions between vibrant glassmorphic dark mode and clean light mode.
 - 🔒 **Privacy & Offline Access**: All state data is saved entirely user-side in standard `localStorage` (`equisplit_user_state`). No databases, no tracking, and works completely offline.
+- ⚡ **Zero Bloat & Dependencies**: Zero framework code, zero bundlers, and zero build commands.
