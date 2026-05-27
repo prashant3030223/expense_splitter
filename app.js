@@ -342,3 +342,27 @@ function calculateSettlements(balances) {
 
 function renderSettlements(settlements) {
   const container = document.getElementById('settlement-active-container');
+  const emptyState = document.getElementById('settlement-empty-state');
+  const list = document.getElementById('settlements-list');
+  const currency = state.settings.currency || '₹';
+  
+  list.innerHTML = '';
+  
+  if (settlements.length === 0) {
+    container.classList.add('hidden');
+    emptyState.classList.remove('hidden');
+    return;
+  }
+  
+  emptyState.classList.add('hidden');
+  container.classList.remove('hidden');
+  
+  document.getElementById('settlement-headline').textContent = `${settlements.length} settlement transaction${settlements.length > 1 ? 's' : ''} to resolve debts`;
+  
+  settlements.forEach(deal => {
+    const amt = deal.amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const li = document.createElement('li');
+    li.className = 'settlement-item';
+    li.innerHTML = `
+      <div class="settlement-flow">
+        <div class="settlement-flow-actor">
