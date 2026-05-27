@@ -391,3 +391,28 @@ function renderSettlements(settlements) {
     `;
     
     li.querySelector('.btn-settle-up-action').addEventListener('click', () => {
+      openSettleModal(deal.fromId, deal.toId, deal.amount);
+    });
+    
+    list.appendChild(li);
+  });
+  
+  lucide.createIcons();
+}
+
+// --------------------------------------------------------------------------
+// 3. TRANSACTION LOG FEED RENDER
+// --------------------------------------------------------------------------
+function renderExpenseFeed() {
+  const feed = document.getElementById('expenses-feed');
+  const emptyState = document.getElementById('expenses-empty-state');
+  const currency = state.settings.currency || '₹';
+  
+  const searchVal = document.getElementById('expense-search').value.toLowerCase().trim();
+  const filterMem = document.getElementById('filter-member').value;
+  
+  feed.innerHTML = '';
+  
+  const filtered = state.expenses.filter(e => {
+    // 1. Text Search Description
+    if (searchVal && !e.description.toLowerCase().includes(searchVal)) return false;

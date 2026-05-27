@@ -535,3 +535,36 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .member-actions {
   display: flex;
+  gap: 0.15rem;
+  margin-left: 0.25rem;
+}
+
+/* ==========================================================================
+   EXPENSES LOG FEED (TAB 2)
+   ========================================================================== */
+
+.main-expense-card {
+  min-height: calc(100vh - 170px);
+}
+
+.filter-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.85rem 1.25rem;
+  background: rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid var(--border-glass-light);
+}
+
+.search-box {
+  position: relative;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
