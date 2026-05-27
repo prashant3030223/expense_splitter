@@ -10,3 +10,4 @@ EquiSplit is a modern, responsive, and gorgeous client-side web application desi
 - 🧬 **Smart Settlement Engine**: Utilizes a greedy balance resolution algorithm to calculate the minimum number of payments required to settle all group debts.
 - 💸 **Advanced Split Methods**: Supports three flexible splitting options with real-time numeric validation:
   - **Equally**: Split evenly among selected members.
+  - **Unequally**: Allocate precise amounts per member (sum must equal total expense).

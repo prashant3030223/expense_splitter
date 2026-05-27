@@ -268,3 +268,28 @@ function renderMembersList(balances) {
           <span class="member-balance-val ${statusClass}">${sign}${currency}${displayAmount}</span>
         </div>
         <div class="member-actions">
+          <button class="btn-action-round btn-edit-member" data-id="${m.id}" title="Edit Member">
+            <i data-lucide="edit-2" style="width: 13px; height: 13px;"></i>
+          </button>
+          <button class="btn-action-round danger btn-delete-member" data-id="${m.id}" title="Delete Member">
+            <i data-lucide="trash-2" style="width: 13px; height: 13px;"></i>
+          </button>
+        </div>
+      </div>
+    `;
+    
+    li.querySelector('.btn-edit-member').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openMemberModal(m.id);
+    });
+    
+    li.querySelector('.btn-delete-member').addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteMember(m.id);
+    });
+    
+    list.appendChild(li);
+  });
+  
+  lucide.createIcons();
+}
