@@ -11,3 +11,4 @@ EquiSplit is a modern, responsive, and gorgeous client-side web application desi
 - 💸 **Advanced Split Methods**: Supports three flexible splitting options with real-time numeric validation:
   - **Equally**: Split evenly among selected members.
   - **Unequally**: Allocate precise amounts per member (sum must equal total expense).
+  - **Percentage**: Assign split percentages (sum must equal 100%).

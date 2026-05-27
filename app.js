@@ -293,3 +293,27 @@ function renderMembersList(balances) {
   
   lucide.createIcons();
 }
+
+// --------------------------------------------------------------------------
+// 2. SETTLEMENT ENGINE & LEDGER
+// --------------------------------------------------------------------------
+function calculateSettlements(balances) {
+  const settlements = [];
+  
+  const accounts = Object.keys(balances).map(id => {
+    return {
+      id: id,
+      name: state.members.find(m => m.id === id)?.name || 'Someone',
+      colorClass: state.members.find(m => m.id === id)?.colorClass || 'accent-purple',
+      balance: balances[id]
+    };
+  });
+  
+  let creditors = accounts.filter(a => a.balance > 0.01).sort((a, b) => b.balance - a.balance);
+  let debtors = accounts.filter(a => a.balance < -0.01).sort((a, b) => a.balance - b.balance);
+  
+  let loops = 0;
+  while (creditors.length > 0 && debtors.length > 0 && loops < 100) {
+    loops++;
+    const creditor = creditors[0];
+    const debtor = debtors[0];

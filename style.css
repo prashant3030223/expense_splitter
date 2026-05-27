@@ -400,3 +400,37 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .card-title-group {
   display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-primary);
+}
+
+.card-header h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.card-body {
+  padding: 0 1.25rem 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Empty States */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 3rem 1rem;
+  color: var(--text-tertiary);
+  flex: 1;
+}
