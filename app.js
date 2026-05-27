@@ -317,3 +317,28 @@ function calculateSettlements(balances) {
     loops++;
     const creditor = creditors[0];
     const debtor = debtors[0];
+    
+    const amt = Math.min(creditor.balance, -debtor.balance);
+    
+    settlements.push({
+      fromId: debtor.id,
+      fromName: debtor.name,
+      fromColor: debtor.colorClass,
+      toId: creditor.id,
+      toName: creditor.name,
+      toColor: creditor.colorClass,
+      amount: Number(amt.toFixed(2))
+    });
+    
+    creditor.balance -= amt;
+    debtor.balance += amt;
+    
+    creditors = creditors.filter(a => a.balance > 0.01).sort((a, b) => b.balance - a.balance);
+    debtors = debtors.filter(a => a.balance < -0.01).sort((a, b) => a.balance - b.balance);
+  }
+  
+  return settlements;
+}
+
+function renderSettlements(settlements) {
+  const container = document.getElementById('settlement-active-container');

@@ -12,3 +12,4 @@ EquiSplit is a modern, responsive, and gorgeous client-side web application desi
   - **Equally**: Split evenly among selected members.
   - **Unequally**: Allocate precise amounts per member (sum must equal total expense).
   - **Percentage**: Assign split percentages (sum must equal 100%).
+- 🌗 **Light & Dark Theme Toggle**: Features smooth transitions between vibrant glassmorphic dark mode and clean light mode.
