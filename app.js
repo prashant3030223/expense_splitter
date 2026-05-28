@@ -416,3 +416,27 @@ function renderExpenseFeed() {
   const filtered = state.expenses.filter(e => {
     // 1. Text Search Description
     if (searchVal && !e.description.toLowerCase().includes(searchVal)) return false;
+    
+    // 2. Member filter
+    if (filterMem !== 'all') {
+      const isPayer = e.payerId === filterMem;
+      const isOwer = e.splitDetails && e.splitDetails[filterMem] !== undefined;
+      if (!isPayer && !isOwer) return false;
+    }
+    
+    return true;
+  });
+  
+  // Sort reverse chronological
+  filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+  
+  if (filtered.length === 0) {
+    emptyState.classList.remove('hidden');
+    return;
+  }
+  
+  emptyState.classList.add('hidden');
+  
+  filtered.forEach(exp => {
+    const amt = exp.amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const payerName = state.members.find(m => m.id === exp.payerId)?.name || 'Someone';
