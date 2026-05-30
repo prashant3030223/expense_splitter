@@ -17,3 +17,5 @@ EquiSplit is a modern, responsive, and gorgeous client-side web application desi
 - ⚡ **Zero Bloat & Dependencies**: Zero framework code, zero bundlers, and zero build commands.
 
 ---
+
+## ⚙️ How to Run Locally

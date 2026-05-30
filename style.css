@@ -602,3 +602,36 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   padding: 0 1.25rem 1.25rem;
   max-height: 480px;
   overflow-y: auto;
+}
+
+.expense-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-glass-light);
+  border-radius: var(--radius-md);
+}
+
+/* generic receipt avatar styling instead of complex categories */
+.expense-cat-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--color-primary);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.expense-cat-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+.expense-details {
+  display: flex;

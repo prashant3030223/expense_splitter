@@ -440,3 +440,28 @@ function renderExpenseFeed() {
   filtered.forEach(exp => {
     const amt = exp.amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const payerName = state.members.find(m => m.id === exp.payerId)?.name || 'Someone';
+    
+    const div = document.createElement('div');
+    div.className = 'expense-item';
+    
+    let badgeHTML = '';
+    let detailsHTML = '';
+    let metaHTML = '';
+    
+    if (exp.isSettlement) {
+      // Payment Settlement row styling
+      const receiverId = Object.keys(exp.splitDetails)[0];
+      const receiverName = state.members.find(m => m.id === receiverId)?.name || 'Someone';
+      
+      badgeHTML = `
+        <div class="expense-cat-badge" style="background: rgba(16, 185, 129, 0.08) !important; color: var(--color-success) !important; border-color: rgba(16, 185, 129, 0.2) !important;">
+          <i data-lucide="check-circle-2"></i>
+        </div>
+      `;
+      
+      detailsHTML = `
+        <div class="expense-details">
+          <span class="expense-desc" style="color: var(--color-success); font-weight: 700;">
+            ${escapeHTML(payerName)} paid ${escapeHTML(receiverName)}
+          </span>
+          <span class="expense-subdetails">
