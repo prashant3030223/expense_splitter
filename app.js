@@ -514,3 +514,28 @@ function renderExpenseFeed() {
       `
       : `
         <button class="btn-action-round btn-edit-expense" data-id="${exp.id}" title="Edit Expense">
+          <i data-lucide="edit-2" style="width: 13px; height: 13px;"></i>
+        </button>
+        <button class="btn-action-round danger btn-delete-expense" data-id="${exp.id}" title="Delete Expense">
+          <i data-lucide="trash-2" style="width: 13px; height: 13px;"></i>
+        </button>
+      `;
+      
+    div.innerHTML = `
+      ${badgeHTML}
+      ${detailsHTML}
+      ${metaHTML}
+      <div class="expense-item-actions">
+        ${actionsHTML}
+      </div>
+    `;
+    
+    if (!exp.isSettlement) {
+      div.querySelector('.btn-edit-expense').addEventListener('click', () => openExpenseModal(exp.id));
+    }
+    
+    div.querySelector('.btn-delete-expense').addEventListener('click', () => deleteExpense(exp.id));
+    
+    feed.appendChild(div);
+  });
+  

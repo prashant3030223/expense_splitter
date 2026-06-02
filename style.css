@@ -703,3 +703,36 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   padding: 0.75rem 1rem;
   text-align: center;
   font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.settlements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.settlement-item {
+  background: var(--bg-input);
+  border: 1px solid var(--border-glass-light);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.settlement-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.settlement-flow-actor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: 32%;
+}
