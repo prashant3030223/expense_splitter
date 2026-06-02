@@ -539,3 +539,27 @@ function renderExpenseFeed() {
     feed.appendChild(div);
   });
   
+  lucide.createIcons();
+}
+
+function populateMemberDropdowns() {
+  const payerSelect = document.getElementById('expense-payer');
+  const filterMember = document.getElementById('filter-member');
+  
+  const savedPayer = payerSelect.value;
+  const savedFilter = filterMember.value;
+  
+  payerSelect.innerHTML = '';
+  filterMember.innerHTML = '<option value="all">All Members</option>';
+  
+  state.members.forEach(m => {
+    const optPayer = document.createElement('option');
+    optPayer.value = m.id;
+    optPayer.textContent = m.name;
+    payerSelect.appendChild(optPayer);
+    
+    const optFilter = document.createElement('option');
+    optFilter.value = m.id;
+    optFilter.textContent = m.name;
+    filterMember.appendChild(optFilter);
+  });

@@ -736,3 +736,37 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   gap: 0.25rem;
   width: 32%;
 }
+
+.settlement-flow-actor .member-avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.settlement-flow-name {
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.settlement-flow-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.settlement-arrow-line {
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-danger) 0%, var(--color-success) 100%);
+  width: 60%;
+  position: relative;
+}
+
+.settlement-arrow-line::after {
+  content: '';
+  position: absolute;
