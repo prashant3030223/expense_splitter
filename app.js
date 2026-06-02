@@ -489,3 +489,28 @@ function renderExpenseFeed() {
           <span class="expense-subdetails">
             Paid by <strong>${escapeHTML(payerName)}</strong> on <strong>${formatDate(exp.date)}</strong>
           </span>
+        </div>
+      `;
+      
+      const splitees = Object.keys(exp.splitDetails || {}).length;
+      
+      metaHTML = `
+        <div class="expense-split-preview">
+          Split <span class="expense-split-type">${exp.splitType}</span> <br>
+          among <strong>${splitees} member${splitees > 1 ? 's' : ''}</strong>
+        </div>
+        <div class="expense-amount-meta">
+          <span class="expense-amount-val">${currency}${amt}</span>
+        </div>
+      `;
+    }
+    
+    // Action buttons
+    const actionsHTML = exp.isSettlement
+      ? `
+        <button class="btn-action-round danger btn-delete-expense" data-id="${exp.id}" title="Delete Payment Record">
+          <i data-lucide="trash-2" style="width: 13px; height: 13px;"></i>
+        </button>
+      `
+      : `
+        <button class="btn-action-round btn-edit-expense" data-id="${exp.id}" title="Edit Expense">

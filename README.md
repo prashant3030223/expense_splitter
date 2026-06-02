@@ -19,3 +19,5 @@ EquiSplit is a modern, responsive, and gorgeous client-side web application desi
 ---
 
 ## ⚙️ How to Run Locally
+
+You don't need compilation tools or node installations to run EquiSplit. Simply launch a local server and open it:
