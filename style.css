@@ -803,3 +803,37 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .btn-settle-up-action:hover {
+  background: var(--color-success);
+  color: #fff;
+}
+
+/* ==========================================================================
+   FORM CONTROLS & SELECT WRAPPERS
+   ========================================================================== */
+
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select-wrapper select {
+  width: 100%;
+  height: 38px;
+  padding: 0 1.75rem 0 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+  border: 1px solid var(--border-glass-light);
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-weight: 600;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color var(--transition-fast);
+}
+
+.select-wrapper select:focus {
+  border-color: var(--color-primary);
+}
+
+.select-wrapper::after {
+  content: '';

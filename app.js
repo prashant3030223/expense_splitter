@@ -588,3 +588,27 @@ function setupMemberModal() {
   });
   
   const dots = form.querySelectorAll('.color-dot');
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      dots.forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+    });
+  });
+  
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const id = document.getElementById('edit-member-id').value;
+    const name = document.getElementById('member-name').value.trim();
+    const activeDot = form.querySelector('.color-dot.active');
+    const colorClass = activeDot ? activeDot.dataset.color : 'accent-purple';
+    
+    if (!name) return;
+    
+    if (id) {
+      const m = state.members.find(member => member.id === id);
+      if (m) {
+        m.name = name;
+        m.colorClass = colorClass;
+        showToast(`Member renamed to ${name}`, 'success');
+      }
