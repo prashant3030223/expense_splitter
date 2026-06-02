@@ -635,3 +635,37 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .expense-details {
   display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.expense-desc {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.expense-subdetails {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+}
+
+.expense-subdetails strong {
+  color: var(--text-secondary);
+}
+
+.expense-split-preview {
+  display: none; /* Hide on mobile to keep space clean */
+}
+
+.expense-amount-meta {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.expense-amount-val {
+  font-size: 0.95rem;

@@ -465,3 +465,27 @@ function renderExpenseFeed() {
             ${escapeHTML(payerName)} paid ${escapeHTML(receiverName)}
           </span>
           <span class="expense-subdetails">
+            Settle Up record on <strong>${formatDate(exp.date)}</strong>
+          </span>
+        </div>
+      `;
+      
+      metaHTML = `
+        <div class="expense-amount-meta">
+          <span class="expense-amount-val" style="color: var(--color-success);">${currency}${amt}</span>
+        </div>
+      `;
+    } else {
+      // Regular expense row styling
+      badgeHTML = `
+        <div class="expense-cat-badge">
+          <i data-lucide="receipt"></i>
+        </div>
+      `;
+      
+      detailsHTML = `
+        <div class="expense-details">
+          <span class="expense-desc">${escapeHTML(exp.description)}</span>
+          <span class="expense-subdetails">
+            Paid by <strong>${escapeHTML(payerName)}</strong> on <strong>${formatDate(exp.date)}</strong>
+          </span>
