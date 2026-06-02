@@ -612,3 +612,28 @@ function setupMemberModal() {
         m.colorClass = colorClass;
         showToast(`Member renamed to ${name}`, 'success');
       }
+    } else {
+      const newId = 'mem-' + Date.now();
+      state.members.push({ id: newId, name, colorClass });
+      showToast(`${name} added!`, 'success');
+    }
+    
+    saveStateToLocalStorage();
+    renderApp();
+    modal.classList.remove('active');
+  });
+}
+
+function openMemberModal(memberId = null) {
+  const modal = document.getElementById('modal-member');
+  const form = document.getElementById('member-form');
+  const title = document.getElementById('member-modal-title');
+  
+  form.reset();
+  
+  form.querySelectorAll('.color-dot').forEach(dot => {
+    dot.classList.remove('active');
+    if (dot.dataset.color === 'accent-purple') dot.classList.add('active');
+  });
+  
+  if (memberId) {
