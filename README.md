@@ -23,3 +23,5 @@ EquiSplit is a modern, responsive, and gorgeous client-side web application desi
 You don't need compilation tools or node installations to run EquiSplit. Simply launch a local server and open it:
 
 1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/prashant3030223/expense_tracker.git

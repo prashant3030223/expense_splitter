@@ -770,3 +770,36 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .settlement-arrow-line::after {
   content: '';
   position: absolute;
+  right: -4px;
+  top: -3px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid var(--color-success);
+}
+
+.settlement-flow-amount {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-success);
+  margin-top: 0.25rem;
+}
+
+.btn-settle-up-action {
+  width: 100%;
+  padding: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--color-success);
+  border: 1px solid rgba(16, 185, 129, 0.18);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-settle-up-action:hover {

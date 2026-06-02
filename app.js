@@ -563,3 +563,28 @@ function populateMemberDropdowns() {
     optFilter.textContent = m.name;
     filterMember.appendChild(optFilter);
   });
+  
+  if (savedPayer && state.members.some(m => m.id === savedPayer)) {
+    payerSelect.value = savedPayer;
+  }
+  if (savedFilter && (savedFilter === 'all' || state.members.some(m => m.id === savedFilter))) {
+    filterMember.value = savedFilter;
+  }
+}
+
+// ==========================================================================
+// MEMBER ACTION CRUDS
+// ==========================================================================
+
+function setupMemberModal() {
+  const modal = document.getElementById('modal-member');
+  const form = document.getElementById('member-form');
+  
+  document.getElementById('btn-add-member').addEventListener('click', () => openMemberModal());
+  document.getElementById('btn-add-member-empty').addEventListener('click', () => openMemberModal());
+  
+  modal.querySelectorAll('.btn-close-modal, .btn-close-modal-btn').forEach(btn => {
+    btn.addEventListener('click', () => modal.classList.remove('active'));
+  });
+  
+  const dots = form.querySelectorAll('.color-dot');
