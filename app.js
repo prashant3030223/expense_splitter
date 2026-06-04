@@ -637,3 +637,28 @@ function openMemberModal(memberId = null) {
   });
   
   if (memberId) {
+    const member = state.members.find(m => m.id === memberId);
+    if (!member) return;
+    
+    title.textContent = 'Edit Member Profile';
+    document.getElementById('edit-member-id').value = member.id;
+    document.getElementById('member-name').value = member.name;
+    
+    form.querySelectorAll('.color-dot').forEach(dot => {
+      dot.classList.remove('active');
+      if (dot.dataset.color === member.colorClass) dot.classList.add('active');
+    });
+  } else {
+    title.textContent = 'Add Group Member';
+    document.getElementById('edit-member-id').value = '';
+  }
+  
+  modal.classList.add('active');
+  document.getElementById('member-name').focus();
+}
+
+function deleteMember(memberId) {
+  const member = state.members.find(m => m.id === memberId);
+  if (!member) return;
+  
+  const isPayer = state.expenses.some(e => e.payerId === memberId);
