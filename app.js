@@ -662,3 +662,27 @@ function deleteMember(memberId) {
   if (!member) return;
   
   const isPayer = state.expenses.some(e => e.payerId === memberId);
+  const isParticipant = state.expenses.some(e => e.splitDetails && e.splitDetails[memberId] !== undefined);
+  
+  if (isPayer || isParticipant) {
+    if (confirm(`Remove ${member.name}? This will delete all expenses and payments associated with them.`)) {
+      state.expenses = state.expenses.filter(e => e.payerId !== memberId && !(e.splitDetails && e.splitDetails[memberId] !== undefined));
+      state.members = state.members.filter(m => m.id !== memberId);
+      showToast(`${member.name} and associated transaction logs deleted.`, 'info');
+    } else {
+      return;
+    }
+  } else {
+    state.members = state.members.filter(m => m.id !== memberId);
+    showToast(`${member.name} removed.`, 'success');
+  }
+  
+  saveStateToLocalStorage();
+  renderApp();
+}
+
+// ==========================================================================
+// EXPENSE ACTION CRUDS
+// ==========================================================================
+
+function setupExpenseModal() {

@@ -27,3 +27,5 @@ You don't need compilation tools or node installations to run EquiSplit. Simply 
    git clone https://github.com/prashant3030223/expense_tracker.git
    cd expense_tracker
    ```
+
+2. **Start a local development server**:
