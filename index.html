@@ -236,3 +236,11 @@
   </div>
   
   <!-- MODAL: Add/Edit Expense -->
+  <div id="modal-expense" class="modal-overlay">
+    <div class="modal-container glass-panel modal-lg">
+      <div class="modal-header">
+        <h3 id="expense-modal-title">Add Expense</h3>
+        <button class="btn-close-modal" aria-label="Close modal"><i data-lucide="x"></i></button>
+      </div>
+      <form id="expense-form" class="modal-form">
+        <input type="hidden" id="edit-expense-id" value="">

@@ -735,3 +735,28 @@ function setupExpenseModal() {
       return;
     }
     
+    if (id) {
+      const exp = state.expenses.find(e => e.id === id);
+      if (exp) {
+        exp.description = description;
+        exp.amount = amount;
+        exp.payerId = payerId;
+        exp.date = date;
+        exp.splitType = activeTab;
+        exp.splitDetails = splitDetails;
+        showToast('Expense updated!', 'success');
+      }
+    } else {
+      const newId = 'exp-' + Date.now();
+      state.expenses.push({
+        id: newId,
+        description,
+        amount,
+        payerId,
+        date,
+        splitType: activeTab,
+        splitDetails
+      });
+      showToast('Expense added!', 'success');
+      
+      // Auto switch to expenses tab so user sees their new addition
