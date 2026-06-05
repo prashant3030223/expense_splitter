@@ -760,3 +760,28 @@ function setupExpenseModal() {
       showToast('Expense added!', 'success');
       
       // Auto switch to expenses tab so user sees their new addition
+      setTimeout(() => switchTab('expenses'), 200);
+    }
+    
+    saveStateToLocalStorage();
+    renderApp();
+    modal.classList.remove('active');
+  });
+}
+
+function openExpenseModal(expenseId = null) {
+  const modal = document.getElementById('modal-expense');
+  const form = document.getElementById('expense-form');
+  const title = document.getElementById('expense-modal-title');
+  const saveBtn = document.getElementById('btn-save-expense');
+  
+  if (state.members.length === 0) {
+    showToast('Add group members first!', 'error');
+    openMemberModal();
+    return;
+  }
+  
+  form.reset();
+  
+  document.getElementById('expense-date').value = new Date().toISOString().split('T')[0];
+  
