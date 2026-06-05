@@ -29,3 +29,4 @@ You don't need compilation tools or node installations to run EquiSplit. Simply 
    ```
 
 2. **Start a local development server**:
+   Using Python:

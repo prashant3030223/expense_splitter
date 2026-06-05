@@ -686,3 +686,28 @@ function deleteMember(memberId) {
 // ==========================================================================
 
 function setupExpenseModal() {
+  const modal = document.getElementById('modal-expense');
+  const form = document.getElementById('expense-form');
+  
+  modal.querySelectorAll('.btn-close-modal, .btn-close-modal-btn').forEach(btn => {
+    btn.addEventListener('click', () => modal.classList.remove('active'));
+  });
+  
+  const tabs = modal.querySelectorAll('.split-tab');
+  const panes = modal.querySelectorAll('.split-pane');
+  
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panes.forEach(p => p.classList.remove('active'));
+      
+      tab.classList.add('active');
+      document.getElementById(`pane-${tab.dataset.split}`).classList.add('active');
+      validateAndRenderSplitPreviews();
+    });
+  });
+  
+  document.getElementById('expense-amount').addEventListener('input', () => {
+    validateAndRenderSplitPreviews();
+  });
+  
