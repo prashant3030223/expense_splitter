@@ -971,3 +971,37 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   justify-content: center;
   gap: 0.25rem;
   flex: 1;
+  height: 100%;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.nav-tab svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-tab span {
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.nav-tab.active {
+  color: var(--color-primary);
+}
+
+/* Central Floating Action Button (FAB) */
+.btn-fab-floating {
+  position: fixed;
+  bottom: 80px;
+  right: 1.25rem;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px var(--color-primary-glow);

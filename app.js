@@ -711,3 +711,27 @@ function setupExpenseModal() {
     validateAndRenderSplitPreviews();
   });
   
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const activeTab = modal.querySelector('.split-tab.active').dataset.split;
+    const amount = parseFloat(document.getElementById('expense-amount').value);
+    
+    if (isNaN(amount) || amount <= 0) {
+      showToast('Please enter a valid amount.', 'error');
+      return;
+    }
+    
+    const splitDetails = getSplitDetailsFromUI(activeTab, amount);
+    if (!splitDetails) return;
+    
+    const id = document.getElementById('edit-expense-id').value;
+    const description = document.getElementById('expense-desc').value.trim();
+    const payerId = document.getElementById('expense-payer').value;
+    const date = document.getElementById('expense-date').value;
+    
+    if (!description || !payerId || !date) {
+      showToast('Please complete all form fields.', 'error');
+      return;
+    }
+    
