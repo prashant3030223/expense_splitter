@@ -785,3 +785,27 @@ function openExpenseModal(expenseId = null) {
   
   document.getElementById('expense-date').value = new Date().toISOString().split('T')[0];
   
+  modal.querySelectorAll('.split-tab').forEach(t => t.classList.remove('active'));
+  modal.querySelector('[data-split="equal"]').classList.add('active');
+  modal.querySelectorAll('.split-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('pane-equal').classList.add('active');
+  
+  if (expenseId) {
+    const exp = state.expenses.find(e => e.id === expenseId);
+    if (!exp) return;
+    
+    title.textContent = 'Edit Expense Log';
+    saveBtn.textContent = 'Save Changes';
+    
+    document.getElementById('edit-expense-id').value = exp.id;
+    document.getElementById('expense-desc').value = exp.description;
+    document.getElementById('expense-amount').value = exp.amount;
+    document.getElementById('expense-payer').value = exp.payerId;
+    document.getElementById('expense-date').value = exp.date;
+    
+    modal.querySelectorAll('.split-tab').forEach(t => t.classList.remove('active'));
+    modal.querySelector(`[data-split="${exp.splitType}"]`).classList.add('active');
+    modal.querySelectorAll('.split-pane').forEach(p => p.classList.remove('active'));
+    document.getElementById(`pane-${exp.splitType}`).classList.add('active');
+    
+    setupSplitPanesHTML(exp.splitType, exp.splitDetails);
