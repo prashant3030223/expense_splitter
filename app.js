@@ -908,3 +908,27 @@ function validateAndRenderSplitPreviews() {
   const unequalValidation = document.getElementById('unequal-validation');
   const percentageValidation = document.getElementById('percentage-validation');
   
+  unequalValidation.classList.remove('error');
+  percentageValidation.classList.remove('error');
+  saveBtn.removeAttribute('disabled');
+  
+  if (activeTab === 'equal') {
+    const count = document.querySelectorAll('.chk-split-equal:checked').length;
+    if (count === 0) saveBtn.setAttribute('disabled', 'true');
+  } 
+  else if (activeTab === 'unequal') {
+    let sum = 0;
+    document.querySelectorAll('.txt-split-unequal').forEach(inp => {
+      sum += parseFloat(inp.value) || 0;
+    });
+    
+    const diff = Math.abs(amount - sum);
+    if (diff > 0.02) {
+      unequalValidation.classList.add('error');
+      document.getElementById('unequal-diff').textContent = `${currency}${diff.toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
+      saveBtn.setAttribute('disabled', 'true');
+    }
+  } 
+  else if (activeTab === 'percentage') {
+    let sumPct = 0;
+    document.querySelectorAll('.txt-split-percent').forEach(inp => {

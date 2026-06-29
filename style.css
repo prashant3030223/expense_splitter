@@ -1240,3 +1240,36 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 /* Equal Checkbox lists grid */
+.members-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-glass-light);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.checkbox-label input {
+  accent-color: var(--color-primary);
+  width: 14px;
+  height: 14px;
+}
+
+/* Unequal & Percent lists input grid */
+.members-input-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 140px;
