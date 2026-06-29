@@ -809,3 +809,28 @@ function openExpenseModal(expenseId = null) {
     document.getElementById(`pane-${exp.splitType}`).classList.add('active');
     
     setupSplitPanesHTML(exp.splitType, exp.splitDetails);
+  } else {
+    title.textContent = 'Log New Expense';
+    saveBtn.textContent = 'Add Expense';
+    document.getElementById('edit-expense-id').value = '';
+    setupSplitPanesHTML('equal', null);
+  }
+  
+  validateAndRenderSplitPreviews();
+  modal.classList.add('active');
+  document.getElementById('expense-desc').focus();
+}
+
+function deleteExpense(expenseId) {
+  const exp = state.expenses.find(e => e.id === expenseId);
+  if (!exp) return;
+  
+  const text = exp.isSettlement 
+    ? `Delete payment record of ₹${exp.amount}? Outstanding debts will be restored.`
+    : `Delete expense "${exp.description}"?`;
+    
+  if (confirm(text)) {
+    state.expenses = state.expenses.filter(e => e.id !== expenseId);
+    showToast('Record deleted.', 'info');
+    saveStateToLocalStorage();
+    renderApp();
