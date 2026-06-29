@@ -834,3 +834,27 @@ function deleteExpense(expenseId) {
     showToast('Record deleted.', 'info');
     saveStateToLocalStorage();
     renderApp();
+  }
+}
+
+function setupSplitPanesHTML(currentSplitType, valuesMap) {
+  const equalGrid = document.getElementById('equal-members-grid');
+  const unequalGrid = document.getElementById('unequal-members-grid');
+  const percentageGrid = document.getElementById('percentage-members-grid');
+  
+  equalGrid.innerHTML = '';
+  unequalGrid.innerHTML = '';
+  percentageGrid.innerHTML = '';
+  
+  state.members.forEach(m => {
+    // 1. Equal Split Checkbox list
+    const isChecked = valuesMap ? (valuesMap[m.id] !== undefined) : true;
+    const label = document.createElement('label');
+    label.className = 'checkbox-label';
+    label.innerHTML = `
+      <input type="checkbox" class="chk-split-equal" data-id="${m.id}" ${isChecked ? 'checked' : ''}>
+      <span>${escapeHTML(m.name)}</span>
+    `;
+    label.querySelector('input').addEventListener('change', () => validateAndRenderSplitPreviews());
+    equalGrid.appendChild(label);
+    

@@ -36,3 +36,4 @@ You don't need compilation tools or node installations to run EquiSplit. Simply 
    Or Node's `http-server`:
    ```bash
    npx http-server -p 8000
+   ```

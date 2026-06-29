@@ -1139,3 +1139,37 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="date"] {
+  width: 100%;
+  height: 38px;
+  padding: 0 0.85rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border-glass-light);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.form-group input:focus {
+  border-color: var(--color-primary);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border-glass-light);
+  padding-top: 1rem;
+}
+
+/* color accent picker dots */
+.color-picker-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.color-dot {
+  width: 28px;
