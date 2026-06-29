@@ -1206,3 +1206,37 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .split-tab {
   flex: 1;
+  text-align: center;
+  padding: 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-tertiary);
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.split-tab.active {
+  color: var(--color-primary);
+  background: transparent;
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.split-panes {
+  padding: 1rem;
+}
+
+.split-pane {
+  display: none;
+}
+
+.split-pane.active {
+  display: block;
+}
+
+.pane-description {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+/* Equal Checkbox lists grid */

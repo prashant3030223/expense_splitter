@@ -883,3 +883,28 @@ function setupSplitPanesHTML(currentSplitType, valuesMap) {
       }
     }
     const pRow = document.createElement('div');
+    pRow.className = 'member-split-row';
+    pRow.innerHTML = `
+      <span class="split-row-name">${escapeHTML(m.name)}</span>
+      <div></div>
+      <div class="split-row-input-wrapper percent">
+        <input type="number" class="txt-split-percent" data-id="${m.id}" min="0" max="100" placeholder="0" value="${pVal}">
+        <span>%</span>
+      </div>
+    `;
+    pRow.querySelector('input').addEventListener('input', () => validateAndRenderSplitPreviews());
+    percentageGrid.appendChild(pRow);
+  });
+}
+
+function validateAndRenderSplitPreviews() {
+  const amount = parseFloat(document.getElementById('expense-amount').value) || 0;
+  const activeTab = document.querySelector('.split-tab.active').dataset.split;
+  const saveBtn = document.getElementById('btn-save-expense');
+  const currency = state.settings.currency || '₹';
+  
+  document.getElementById('unequal-target-sum').textContent = `${currency}${amount.toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
+  
+  const unequalValidation = document.getElementById('unequal-validation');
+  const percentageValidation = document.getElementById('percentage-validation');
+  
