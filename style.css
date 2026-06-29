@@ -1173,3 +1173,36 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
 .color-dot {
   width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  background: var(--dot-color);
+  position: relative;
+}
+
+.color-dot.active::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+/* ==========================================================================
+   ADVANCED SPLITTING TABS & PANES
+   ========================================================================== */
+
+.split-control-container {
+  border: 1px solid var(--border-glass-light);
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+}
+
+.split-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-glass-light);
+}
+
+.split-tab {
+  flex: 1;

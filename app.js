@@ -858,3 +858,28 @@ function setupSplitPanesHTML(currentSplitType, valuesMap) {
     label.querySelector('input').addEventListener('change', () => validateAndRenderSplitPreviews());
     equalGrid.appendChild(label);
     
+    // 2. Unequal Split input row
+    let uVal = '';
+    if (valuesMap && valuesMap[m.id] !== undefined) uVal = valuesMap[m.id];
+    const uRow = document.createElement('div');
+    uRow.className = 'member-split-row';
+    uRow.innerHTML = `
+      <span class="split-row-name">${escapeHTML(m.name)}</span>
+      <div></div>
+      <div class="split-row-input-wrapper">
+        <span>₹</span>
+        <input type="number" class="txt-split-unequal" data-id="${m.id}" step="0.01" min="0" placeholder="0.00" value="${uVal}">
+      </div>
+    `;
+    uRow.querySelector('input').addEventListener('input', () => validateAndRenderSplitPreviews());
+    unequalGrid.appendChild(uRow);
+    
+    // 3. Percentage Split input row
+    let pVal = '';
+    if (valuesMap) {
+      const amt = parseFloat(document.getElementById('expense-amount').value) || 0;
+      if (amt > 0 && valuesMap[m.id] !== undefined) {
+        pVal = Math.round((valuesMap[m.id] / amt) * 100);
+      }
+    }
+    const pRow = document.createElement('div');
