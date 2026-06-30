@@ -1273,3 +1273,37 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   flex-direction: column;
   gap: 0.6rem;
   max-height: 140px;
+  overflow-y: auto;
+}
+
+.member-split-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 110px;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.split-row-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.split-row-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.split-row-input-wrapper span {
+  position: absolute;
+  left: 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.split-row-input-wrapper.percent span {
+  left: auto;

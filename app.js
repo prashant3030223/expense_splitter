@@ -932,3 +932,28 @@ function validateAndRenderSplitPreviews() {
   else if (activeTab === 'percentage') {
     let sumPct = 0;
     document.querySelectorAll('.txt-split-percent').forEach(inp => {
+      sumPct += parseInt(inp.value) || 0;
+    });
+    
+    if (sumPct !== 100 && sumPct !== 0) {
+      percentageValidation.classList.add('error');
+      document.getElementById('percentage-current').textContent = `${sumPct}%`;
+      document.getElementById('percentage-diff').textContent = `${Math.abs(100 - sumPct)}%`;
+      saveBtn.setAttribute('disabled', 'true');
+    } else if (sumPct === 0 && amount > 0) {
+      saveBtn.setAttribute('disabled', 'true');
+    }
+  }
+}
+
+function getSplitDetailsFromUI(splitType, totalAmount) {
+  const details = {};
+  
+  if (splitType === 'equal') {
+    const checkboxes = document.querySelectorAll('.chk-split-equal:checked');
+    if (checkboxes.length === 0) {
+      showToast('Select who is sharing this expense.', 'error');
+      return null;
+    }
+    
+    const count = checkboxes.length;
