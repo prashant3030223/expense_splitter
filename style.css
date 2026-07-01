@@ -1340,3 +1340,37 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   margin-top: 0.75rem;
   font-size: 0.7rem;
   font-weight: 600;
+}
+
+.split-validation-box.error {
+  display: flex;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  color: var(--color-danger);
+}
+
+/* ==========================================================================
+   SETTLEMENT MODAL VISUALS
+   ========================================================================== */
+
+.settle-visual {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0.85rem;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: var(--radius-md);
+}
+
+.settle-avatar-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 80px;
+}
+
+.settle-member-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-full);

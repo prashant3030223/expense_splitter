@@ -981,3 +981,28 @@ function getSplitDetailsFromUI(splitType, totalAmount) {
     if (diff > 0.02) {
       showToast(`Amounts sum must equal expense total.`, 'error');
       return null;
+    }
+    return details;
+  } 
+  else if (splitType === 'percentage') {
+    let sumPct = 0;
+    const inputs = document.querySelectorAll('.txt-split-percent');
+    inputs.forEach(inp => {
+      sumPct += parseInt(inp.value) || 0;
+    });
+    
+    if (sumPct !== 100) {
+      showToast('Percentages total must sum up to exactly 100%.', 'error');
+      return null;
+    }
+    
+    let allocatedTotal = 0;
+    const activeInps = Array.from(inputs).filter(i => (parseInt(i.value) || 0) > 0);
+    
+    activeInps.forEach((inp, idx) => {
+      const pct = parseInt(inp.value);
+      const memId = inp.dataset.id;
+      
+      if (idx === activeInps.length - 1) {
+        details[memId] = Number((totalAmount - allocatedTotal).toFixed(2));
+      } else {

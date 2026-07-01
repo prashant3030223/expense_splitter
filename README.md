@@ -42,3 +42,5 @@ You don't need compilation tools or node installations to run EquiSplit. Simply 
    Navigate to [http://localhost:8000](http://localhost:8000)
 
 ---
+
+## 🛠️ Technology Stack
