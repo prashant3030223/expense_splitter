@@ -1006,3 +1006,28 @@ function getSplitDetailsFromUI(splitType, totalAmount) {
       if (idx === activeInps.length - 1) {
         details[memId] = Number((totalAmount - allocatedTotal).toFixed(2));
       } else {
+        const val = Number(((pct / 100) * totalAmount).toFixed(2));
+        details[memId] = val;
+        allocatedTotal += val;
+      }
+    });
+    
+    return details;
+  }
+  
+  return null;
+}
+
+// ==========================================================================
+// SETTLEMENT MODAL ACTIONS
+// ==========================================================================
+
+function setupSettleModal() {
+  const modal = document.getElementById('modal-settle');
+  const form = document.getElementById('settle-form');
+  
+  modal.querySelectorAll('.btn-close-modal, .btn-close-modal-btn').forEach(btn => {
+    btn.addEventListener('click', () => modal.classList.remove('active'));
+  });
+  
+  form.addEventListener('submit', (e) => {
