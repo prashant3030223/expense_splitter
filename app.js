@@ -957,3 +957,27 @@ function getSplitDetailsFromUI(splitType, totalAmount) {
     }
     
     const count = checkboxes.length;
+    const baseShare = Math.floor((totalAmount / count) * 100) / 100;
+    let remainder = Math.round((totalAmount - (baseShare * count)) * 100) / 100;
+    
+    checkboxes.forEach((cb, idx) => {
+      const memId = cb.dataset.id;
+      details[memId] = baseShare + (idx < Math.round(remainder * 100) ? 0.01 : 0);
+    });
+    
+    return details;
+  } 
+  else if (splitType === 'unequal') {
+    let sum = 0;
+    document.querySelectorAll('.txt-split-unequal').forEach(inp => {
+      const val = parseFloat(inp.value) || 0;
+      if (val > 0) {
+        details[inp.dataset.id] = val;
+        sum += val;
+      }
+    });
+    
+    const diff = Math.abs(totalAmount - sum);
+    if (diff > 0.02) {
+      showToast(`Amounts sum must equal expense total.`, 'error');
+      return null;
