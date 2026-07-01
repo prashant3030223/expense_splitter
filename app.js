@@ -1055,3 +1055,28 @@ function setupSettleModal() {
       amount: amount,
       payerId: fromId,
       date: new Date().toISOString().split('T')[0],
+      splitType: 'unequal',
+      splitDetails: { [toId]: amount },
+      isSettlement: true
+    });
+    
+    showToast(`Recorded payment of ₹${amount.toFixed(2)}`, 'success');
+    saveStateToLocalStorage();
+    renderApp();
+    modal.classList.remove('active');
+    
+    // Auto switch to home / dashboard tab to see updated balances
+    setTimeout(() => switchTab('dashboard'), 200);
+  });
+}
+
+function openSettleModal(fromId, toId, maxAmount) {
+  const modal = document.getElementById('modal-settle');
+  const currency = state.settings.currency || '₹';
+  
+  const payer = state.members.find(m => m.id === fromId);
+  const receiver = state.members.find(m => m.id === toId);
+  
+  if (!payer || !receiver) return;
+  
+  document.getElementById('settle-from-avatar').textContent = getInitials(payer.name);

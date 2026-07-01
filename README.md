@@ -46,3 +46,4 @@ You don't need compilation tools or node installations to run EquiSplit. Simply 
 ## 🛠️ Technology Stack
 
 - **Markup**: Semantic HTML5
+- **Styling**: Vanilla CSS3 Custom Properties (CSS variables) + Glassmorphism Effects + Media Queries
