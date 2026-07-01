@@ -1031,3 +1031,27 @@ function setupSettleModal() {
   });
   
   form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const fromId = document.getElementById('settle-from-id').value;
+    const toId = document.getElementById('settle-to-id').value;
+    const amount = parseFloat(document.getElementById('settle-amount').value);
+    
+    if (isNaN(amount) || amount <= 0) {
+      showToast('Enter a valid settlement amount.', 'error');
+      return;
+    }
+    
+    const payer = state.members.find(m => m.id === fromId);
+    const receiver = state.members.find(m => m.id === toId);
+    
+    if (!payer || !receiver) return;
+    
+    // Create Settle Up expense entry (payer paid amount, receiver owes payer amount)
+    const newId = 'exp-' + Date.now();
+    state.expenses.push({
+      id: newId,
+      description: `${payer.name} paid ${receiver.name}`,
+      amount: amount,
+      payerId: fromId,
+      date: new Date().toISOString().split('T')[0],
