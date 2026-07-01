@@ -1080,3 +1080,27 @@ function openSettleModal(fromId, toId, maxAmount) {
   if (!payer || !receiver) return;
   
   document.getElementById('settle-from-avatar').textContent = getInitials(payer.name);
+  document.getElementById('settle-from-name').textContent = payer.name;
+  document.getElementById('settle-from-avatar').className = `settle-member-avatar ${payer.colorClass}`;
+  
+  document.getElementById('settle-to-avatar').textContent = getInitials(receiver.name);
+  document.getElementById('settle-to-name').textContent = receiver.name;
+  document.getElementById('settle-to-avatar').className = `settle-member-avatar ${receiver.colorClass}`;
+  
+  document.getElementById('settle-from-id').value = fromId;
+  document.getElementById('settle-to-id').value = toId;
+  document.getElementById('settle-amount').value = maxAmount.toFixed(2);
+  document.getElementById('settle-max-suggestion').textContent = `Payoff suggestion: ${currency}${maxAmount.toFixed(2)}`;
+  
+  modal.classList.add('active');
+  document.getElementById('settle-amount').focus();
+}
+
+// ==========================================================================
+// FILTERS & CONFIG
+// ==========================================================================
+
+function setupFilters() {
+  document.getElementById('expense-search').addEventListener('input', () => renderExpenseFeed());
+  document.getElementById('filter-member').addEventListener('change', () => renderExpenseFeed());
+}

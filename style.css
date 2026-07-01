@@ -1474,3 +1474,37 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 /* ==========================================================================
    RESPONSIVE DESIGN Breakpoints (DESKTOP GRID)
    ========================================================================== */
+
+@media (min-width: 900px) {
+  body {
+    padding-bottom: 0; /* No bottom nav space on desktop */
+  }
+  
+  .app-container {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+  
+  .app-header {
+    padding: 1rem 1.5rem;
+  }
+  
+  /* Hide Mobile Bottom Nav */
+  .bottom-nav {
+    display: none !important;
+  }
+  
+  /* Render three panels side by side */
+  .app-main {
+    display: grid;
+    grid-template-columns: 320px 1fr 340px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  
+  .tab-panel {
+    display: flex !important; /* Force all tabs visible on desktop */
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
