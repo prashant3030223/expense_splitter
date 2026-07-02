@@ -1542,3 +1542,36 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   
   /* Restore split details preview text on desktop */
   .expense-item {
+    grid-template-columns: auto 1fr auto auto;
+  }
+  
+  .expense-split-preview {
+    display: block;
+    text-align: right;
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+    font-weight: 500;
+    padding-right: 0.25rem;
+  }
+  
+  .expense-split-type {
+    text-transform: capitalize;
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  
+  .expense-item-actions {
+    grid-column: auto;
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+    opacity: 0;
+    transform: translateX(5px);
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+  }
+  
+  .expense-item:hover .expense-item-actions {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
