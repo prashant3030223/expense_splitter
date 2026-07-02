@@ -1508,3 +1508,37 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     transform: none !important;
     animation: none !important;
   }
+  
+  .stats-overview {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  /* Relocate FAB to sit static or just keep it floating in corner neatly */
+  .btn-fab-floating {
+    bottom: 2rem;
+    right: 2rem;
+  }
+  
+  .main-expense-card {
+    min-height: 560px;
+  }
+  
+  .filter-toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .search-box {
+    flex: 1;
+  }
+  
+  .filter-actions {
+    width: auto;
+  }
+  
+  .expenses-feed {
+    max-height: 420px;
+  }
+  
+  /* Restore split details preview text on desktop */
+  .expense-item {

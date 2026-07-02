@@ -48,3 +48,4 @@ You don't need compilation tools or node installations to run EquiSplit. Simply 
 - **Markup**: Semantic HTML5
 - **Styling**: Vanilla CSS3 Custom Properties (CSS variables) + Glassmorphism Effects + Media Queries
 - **Logic**: Vanilla ES6 JavaScript (LocalStorage API + Greedy Netting Algorithm)
+- **Icons**: Lucide Icons CDN Integration

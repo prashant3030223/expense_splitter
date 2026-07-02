@@ -1104,3 +1104,27 @@ function setupFilters() {
   document.getElementById('expense-search').addEventListener('input', () => renderExpenseFeed());
   document.getElementById('filter-member').addEventListener('change', () => renderExpenseFeed());
 }
+
+function setupThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  btn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    state.settings.theme = next;
+    saveStateToLocalStorage();
+  });
+}
+
+// ==========================================================================
+// UTILITIES
+// ==========================================================================
+
+function getInitials(name) {
+  if (!name) return '?';
+  const parts = name.trim().split(/\s+/);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+  return name.slice(0, 2).toUpperCase();
+}
